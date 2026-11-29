@@ -2,9 +2,9 @@
 #define MENUS_H
 
 int menu_principal();
-int menu_estoque();
-int menu_clientes();
-int menu_vendas();
-int menu_exportacao_dados();
+int menu_viaturas();
+int menu_ocorrencia();
+int menu_atendimento();
+int menu_exportar();
 
 #endif
