@@ -7,7 +7,7 @@ int menu_principal(){
 
     
     printf("\nEscolha uma das opcoes abaixo:\n");
-    printf("1. Cadastro de frota\n"); // pronto
+    printf("1. Cadastro de frota\n");
     printf("2. Cadastro de ocorrencias\n");
     printf("3. Atendimento de ocorrencia\n");
     printf("0. Sair\n");

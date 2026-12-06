@@ -26,7 +26,7 @@ void retirar_enter(char *str)
 
 char *mostrar_status(viatura_t viatura)
 {
-    if (viatura.status == true)
+    if (viatura.situacao == true)
         return STATUS_ATIVO;
     
     return STATUS_INATIVO;
