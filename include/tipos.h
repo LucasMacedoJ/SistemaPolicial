@@ -21,8 +21,8 @@ typedef struct viatura
     int tipo; // 1 para carro 2 para moto
     string fabricante;
     string modelo;
-    int ano_fab;
-    float valor_aquisicao;
+    int ano_fab;valor_aquisicao
+    float ;
     bool situacao; // true ativo   false inativo
 } viatura_t;
 
