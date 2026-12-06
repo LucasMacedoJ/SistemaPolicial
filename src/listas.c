@@ -21,8 +21,12 @@ viatura_t criar_novo_viatura()
 {
     viatura_t viatura;
 
-    printf("ID: ");
-    scanf("%hhu", &viatura.cod);
+    do {
+        printf("ID (0<): ");
+        scanf("%hhu", &viatura.cod);
+        if (viatura.cod == 0)
+            printf("O codigo 0 e reservado para ocorrencias sem viatura.\n");
+    } while (viatura.cod == 0);
     getchar();
 
     printf("Tipo (1-Carro  ,  2-Moto):");
@@ -74,6 +78,7 @@ ocorrencia_t criar_novo_ocorrencia()
     formatar_maiuscula(ocorrencia.comunicante);
     
     ocorrencia.situacao = false;  // Ativo
+    ocorrencia.cod_viatura = 0;
 
     return ocorrencia;
 }

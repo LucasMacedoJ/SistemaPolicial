@@ -3,7 +3,7 @@
 
 int menu_principal();
 int menu_viaturas();
-int menu_ocorrencia();
+int menu_ocorrencias();
 int menu_atendimento();
 int menu_exportar();
 

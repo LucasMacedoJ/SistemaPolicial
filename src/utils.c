@@ -24,12 +24,40 @@ void retirar_enter(char *str)
     // str[strlen(str)-1] = '\0;
 }
 
-char *mostrar_status(viatura_t viatura)
+char *status_viatura(viatura_t viatura)
 {
     if (viatura.situacao == true)
         return STATUS_ATIVO;
     
     return STATUS_INATIVO;
+}
+
+char *status_ocorrencia(ocorrencia_t ocorrencia)
+{
+    if (ocorrencia.situacao == false)
+        return STATUS_PENDENTE;
+    
+    return STATUS_ATENDIDO;
+}
+
+char *viatura_ocorrencia(ocorrencia_t ocorrencia)
+{
+    string cod_viatura;
+
+    if (ocorrencia.cod_viatura == 0)
+        return INVALIDO;
+    
+    itoa(ocorrencia.cod_viatura, cod_viatura, 10);
+    return cod_viatura;
+}
+
+char *tipo_viatura(viatura_t viatura)
+{
+    if (viatura.situacao == 1)
+        return CARRO;
+    else if(viatura.situacao == 2)
+        return MOTOCICLETA;
+    else return INVALIDO;
 }
 
 void mostrar_mensagem(char *mensagem)

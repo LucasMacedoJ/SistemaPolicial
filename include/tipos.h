@@ -33,7 +33,7 @@ typedef struct ocorrencia
     struct data data_ocor; // dd/mm/aaaa
     string comunicante;    // nome da pessoa q registrou a ocorrencia
     bool situacao;          // 1 atendida 0 pendente
-    int cod_viatura;
+    uint8_t cod_viatura;
 } ocorrencia_t;
 
 
