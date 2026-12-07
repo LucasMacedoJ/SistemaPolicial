@@ -8,16 +8,16 @@
 
 typedef char string[T_STR];
 
-struct data
+typedef struct data
 {
     int dia;
     int mes;
     int ano;
-};
+} data_t;
 
 typedef struct viatura
 {
-    uint8_t cod;  // autoincrement
+    uint8_t cod;  
     int tipo; // 1 para carro 2 para moto
     string fabricante;
     string modelo;
@@ -28,9 +28,9 @@ typedef struct viatura
 
 typedef struct ocorrencia
 {
-    uint8_t cod;               // autoincrement
+    uint8_t cod;               
     string tipo;           // esse aq possui multiplos tipos
-    struct data data_ocor; // dd/mm/aaaa
+    data_t data_ocor; // dd/mm/aaaa
     string comunicante;    // nome da pessoa q registrou a ocorrencia
     bool situacao;          // 1 atendida 0 pendente
     uint8_t cod_viatura;
