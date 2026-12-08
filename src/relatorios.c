@@ -1,5 +1,7 @@
 #include "../include/relatorios.h"
 #include "../include/utils.h"
+#include "../include/consultas.h"
+#include "../include/consultas.h"
 #include <string.h>
 
 
@@ -21,7 +23,8 @@ void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp)
     fprintf(fp, "Tipo: %s\n", ocorrencia.tipo);
     fprintf(fp, "Data: %i/%i/%i\n", ocorrencia.data_ocor.dia, ocorrencia.data_ocor.mes, ocorrencia.data_ocor.ano);
     fprintf(fp, "Comunicante: %s\n", ocorrencia.comunicante);
-    fprintf(fp, "Status: %s\n\n", status_ocorrencia(ocorrencia));
+    fprintf(fp, "Status: %s\n", status_ocorrencia(ocorrencia));
+    fprintf(fp, "Viatura que fez o atendimento: %s\n\n", viatura_ocorrencia(ocorrencia));
 }
 
 // Relatórios
@@ -71,34 +74,47 @@ void listar_ocorrencias_atendidas_pendentes(bool mod, no_ocorrencia_t *lista)
 void listar_viaturas_modelo(no_viatura_t *lista, char *modelo)
 {
     while (lista) {
-        if(strcmp(lista->viatura.modelo, modelo)){
+        if(!strcmp(lista->viatura.modelo, modelo)){
            mostrar_dados_viatura(lista->viatura, stdout); 
         }
         lista = lista->prox;
     }
 }
 
+void listar_ocorrencias_tipo(no_ocorrencia_t *lista, char *tipo)
+{
+    while (lista) {
+        if (!strcmp(lista->ocorrencia.tipo, tipo))
+            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+        lista = lista->prox;
+    }
+}
+
 void listar_ocorrencias_atendidas_tipo(no_ocorrencia_t *lista, char *tipo)  //recursiva
 {
-
-    if (lista->ocorrencia.situacao){
-        if(strcmp(lista->ocorrencia.tipo, tipo)){
+    if (lista == NULL)
+        return;
+    if (lista->ocorrencia.situacao) {
+        if (!strcmp(lista->ocorrencia.tipo, tipo)) {
             mostrar_dados_ocorrencia(lista->ocorrencia, stdout); 
         }
     }
-    if(lista) listar_ocorrencias_atendidas_tipo(lista->prox, tipo);
-    
+    if (lista->prox != NULL)
+        listar_ocorrencias_atendidas_tipo(lista->prox, tipo);
 }
 
 void listar_ocorrencias_atendidas_data(no_ocorrencia_t *lista, data_t data_min, data_t data_max)
 {
+    if (lista == NULL)
+        return;
+
     if (lista->ocorrencia.situacao){
         if(verificar_data(data_min, data_max, lista->ocorrencia.data_ocor)){
             mostrar_dados_ocorrencia(lista->ocorrencia, stdout); 
         }
     }
 
-   if(lista) listar_ocorrencias_atendidas_data(lista->prox, data_min, data_max);
+    listar_ocorrencias_atendidas_data(lista->prox, data_min, data_max);
 }
 
 

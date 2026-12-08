@@ -7,7 +7,7 @@
 
 void limpar_tela()
 {
-    system("clear");
+    system(COMANDO_LIMPAR_TELA);
 }
 
 void formatar_maiuscula(char *str)
@@ -42,7 +42,7 @@ char *status_ocorrencia(ocorrencia_t ocorrencia)
 
 char *viatura_ocorrencia(ocorrencia_t ocorrencia)
 {
-    string cod_viatura;
+    static string cod_viatura;
 
     if (ocorrencia.cod_viatura == 0)
         return INVALIDO;
@@ -53,9 +53,9 @@ char *viatura_ocorrencia(ocorrencia_t ocorrencia)
 
 char *tipo_viatura(viatura_t viatura)
 {
-    if (viatura.situacao == 1)
+    if (viatura.tipo == 1)
         return CARRO;
-    else if(viatura.situacao == 2)
+    else if(viatura.tipo == 2)
         return MOTOCICLETA;
     else return INVALIDO;
 }

@@ -6,6 +6,9 @@ OBJETOS = ./obj/
 EXECUTAVEL = SysPolicial
 
 all: $(SRC)main.c menus.o listas.o utils.o arquivos.o relatorios.o consultas.o
+	mkdir obj
+	mkdir arquivos
+	mkdir relatorios
 	$(GCC) $(SRC)main.c \
 	$(OBJETOS)menus.o \
 	$(OBJETOS)listas.o \

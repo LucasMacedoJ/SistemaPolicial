@@ -188,11 +188,14 @@ void exportar_dados_ocorrencias_csv(no_ocorrencia_t *lista)
 
     if (!fp) return;
 
-    fprintf(fp, "COD ocorrencia; Tipo; Situação; Viatura que fez o atendimento\n");
+    fprintf(fp, "COD ocorrencia;Tipo;Data;Comunicante;Situacao;Viatura que fez o atendimento\n");
 
     while (lista) {
         fprintf(fp, "%hhu;", lista->ocorrencia.cod);
         fprintf(fp, "%s;", lista->ocorrencia.tipo);
+        fprintf(fp, "%i/%i/%i;", lista->ocorrencia.data_ocor.dia,
+                lista->ocorrencia.data_ocor.mes, lista->ocorrencia.data_ocor.ano);
+        fprintf(fp, "%s;", lista->ocorrencia.comunicante);
         fprintf(fp, "%s;", status_ocorrencia(lista->ocorrencia));
         fprintf(fp, "%s\n", viatura_ocorrencia(lista->ocorrencia));
 
@@ -236,6 +239,8 @@ void exportar_dados_ocorrencias_html(no_ocorrencia_t *lista)
     fprintf(fp, "<tr>");
     fprintf(fp, "<th>COD</th>");
     fprintf(fp, "<th>Tipo</th>");
+    fprintf(fp, "<th>Data</th>");
+    fprintf(fp, "<th>Comunicante</th>");
     fprintf(fp, "<th>Situação</th>");
     fprintf(fp, "<th>Viatura que fez o atendimento</th>");
     fprintf(fp, "</tr>\n");
@@ -249,6 +254,9 @@ void exportar_dados_ocorrencias_html(no_ocorrencia_t *lista)
 
         fprintf(fp, "<td>%hhu</td>", lista->ocorrencia.cod);
         fprintf(fp, "<td>%s</td>", lista->ocorrencia.tipo);
+        fprintf(fp, "<td>%i/%i/%i</td>", lista->ocorrencia.data_ocor.dia,
+                lista->ocorrencia.data_ocor.mes, lista->ocorrencia.data_ocor.ano);
+        fprintf(fp, "<td>%s</td>", lista->ocorrencia.comunicante);
         fprintf(fp, "<td>%s</td>", status_ocorrencia(lista->ocorrencia));
         fprintf(fp, "<td>%s</td>", viatura_ocorrencia(lista->ocorrencia));
 

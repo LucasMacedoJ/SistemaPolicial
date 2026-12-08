@@ -32,6 +32,7 @@ int menu_viaturas(){
     printf("5. Dar baixa em uma viatura\n");
     printf("6. Consultar viatura pelo codigo\n");
     printf("7. Exportar\n");
+    printf("8. Excluir viatura\n");
     printf("0. Retornar\n");
     printf("--------------------------------\n");
     printf("::");
@@ -52,6 +53,7 @@ int menu_ocorrencias(){
     printf("4. Consultar ocorrencia por codigo\n");
     printf("5. Consulta ocorrencia por tipo\n");
     printf("6. Exportar\n");
+    printf("7. Excluir ocorrencia\n");
     printf("0. Retornar\n");
     printf("--------------------------------\n");
     printf("::");

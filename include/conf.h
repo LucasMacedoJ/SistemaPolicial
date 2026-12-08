@@ -1,6 +1,14 @@
 #ifndef CONF_H
 #define CONF_H
 
+#if defined(_WIN32)
+#define COMANDO_LIMPAR_TELA "cls"
+#elif defined(__linux__)
+#define COMANDO_LIMPAR_TELA "clear"
+#else
+#define COMANDO_LIMPAR_TELA "clear"
+#endif
+
 #define STATUS_ATIVO "ATIVO"
 #define STATUS_INATIVO "INATIVO"
 
@@ -10,7 +18,7 @@
 #define CARRO "CARRO"
 #define MOTOCICLETA "MOTO"
 
-#define INVALIDO "Dado não definido"
+#define INVALIDO "Dado nao definido"
 
 #define ARQ_VIATURAS      "./arquivos/viaturas.bin"
 #define ARQ_OCORRENCIAS    "./arquivos/ocorrencias.bin"

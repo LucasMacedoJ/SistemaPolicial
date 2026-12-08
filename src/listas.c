@@ -48,7 +48,7 @@ viatura_t criar_novo_viatura()
     getchar();
 
     printf("Valor de aquisicao: ");
-    scanf("%i", &viatura.valor_aquisicao);
+    scanf("%f", &viatura.valor_aquisicao);
     getchar();
     
     viatura.situacao = true;  // Ativo
@@ -71,6 +71,7 @@ ocorrencia_t criar_novo_ocorrencia()
 
     printf("\nDigite a data da ocorrencia: ");
     scanf("%i/%i/%i", &ocorrencia.data_ocor.dia, &ocorrencia.data_ocor.mes, &ocorrencia.data_ocor.ano);
+    getchar();
 
     printf("\nDigite o nome de quem registrou a ocorrencia: ");
     fgets(ocorrencia.comunicante, T_STR, stdin);
@@ -130,4 +131,73 @@ void inserir_no_lista_ocorrencia(controle_lista_ocorrencias_t *controle, no_ocor
         controle->ultimo = no_ocorrencia;
     }
 
+}
+
+bool excluir_viatura(
+    controle_lista_viaturas_t *viaturas,
+    controle_lista_ocorrencias_t *ocorrencias,
+    uint8_t codigo)
+{
+    no_viatura_t *viatura_anterior = NULL;
+    no_viatura_t *viatura = viaturas->primeiro;
+    no_ocorrencia_t *ocorrencia_anterior = NULL;
+    no_ocorrencia_t *ocorrencia;
+    no_ocorrencia_t *no_busca;
+
+    while (viatura != NULL && viatura->viatura.cod != codigo) {
+        viatura_anterior = viatura;
+        viatura = viatura->prox;
+    }
+    if (viatura == NULL)
+        return false;
+
+    while ((ocorrencia = localizar_ocorrencia_viatura(ocorrencias->primeiro, codigo)) != NULL) {
+        ocorrencia_anterior = NULL;
+        no_busca = ocorrencias->primeiro;
+        while (no_busca != ocorrencia) {
+            ocorrencia_anterior = no_busca;
+            no_busca = no_busca->prox;
+        }
+
+        if (ocorrencia_anterior == NULL)
+            ocorrencias->primeiro = ocorrencia->prox;
+        else
+            ocorrencia_anterior->prox = ocorrencia->prox;
+        if (ocorrencias->ultimo == ocorrencia)
+            ocorrencias->ultimo = ocorrencia_anterior;
+        free(ocorrencia);
+    }
+
+    if (viatura_anterior == NULL)
+        viaturas->primeiro = viatura->prox;
+    else
+        viatura_anterior->prox = viatura->prox;
+    if (viaturas->ultimo == viatura)
+        viaturas->ultimo = viatura_anterior;
+    free(viatura);
+
+    return true;
+}
+
+bool excluir_ocorrencia(controle_lista_ocorrencias_t *ocorrencias, uint8_t codigo)
+{
+    no_ocorrencia_t *anterior = NULL;
+    no_ocorrencia_t *atual = ocorrencias->primeiro;
+
+    while (atual != NULL && atual->ocorrencia.cod != codigo) {
+        anterior = atual;
+        atual = atual->prox;
+    }
+    if (atual == NULL)
+        return false;
+
+    if (anterior == NULL)
+        ocorrencias->primeiro = atual->prox;
+    else
+        anterior->prox = atual->prox;
+    if (ocorrencias->ultimo == atual)
+        ocorrencias->ultimo = anterior;
+    free(atual);
+
+    return true;
 }
